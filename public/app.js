@@ -20,6 +20,7 @@ const authMsg = document.getElementById('auth-msg');
 const tasksList = document.getElementById('tasks-list');
 const userInfo = document.getElementById('user-info');
 const userEmail = document.getElementById('user-email');
+const toastMsg = document.getElementById('toast-msg');
 const taskTitleInput = document.getElementById('task-title');
 const taskPrioritySelect = document.getElementById('task-priority');
 const searchInput = document.getElementById('search-input');
@@ -101,6 +102,12 @@ function isStrongPassword(password) {
     return lengthValid && hasNumber && hasSymbol;
 }
 
+function showToast(message) {
+    toastMsg.textContent = message;
+    toastMsg.classList.remove('hidden');
+    setTimeout(() => toastMsg.classList.add('hidden'), 5000);
+}
+
 // Login
 loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -121,10 +128,11 @@ loginForm.addEventListener('submit', async (e) => {
             userEmail.textContent = email;
             authMsg.textContent = `Thanks for login! A confirmation email has been sent to ${email}.`;
             authMsg.style.color = 'var(--success)';
+            showToast(`Thanks for login! A confirmation email has been sent to ${email}.`);
             setTimeout(() => {
                 authSection.classList.add('hidden');
                 showApp();
-            }, 1200);
+            }, 2500);
         } else {
             authMsg.textContent = data.error.message;
             authMsg.style.color = 'var(--error)';
