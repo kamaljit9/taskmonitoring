@@ -46,6 +46,16 @@ cp .env.example .env
 # Update .env with your secrets
 ```
 
+### Email Setup
+This project supports sending email notifications through SMTP.
+Add these values to `.env` before starting the API:
+- `SMTP_HOST`
+- `SMTP_PORT`
+- `SMTP_USER`
+- `SMTP_PASS`
+- `SMTP_SECURE` (true/false)
+- `SMTP_FROM`
+
 ### 3. Start the Platform
 ```bash
 make up
